@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carte des souvenirs — Besançon autrefois</title>
+<meta name="description" content="Carte interactive des photographies anciennes de Besançon géolocalisées.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  *{box-sizing:border-box}
+  :root{--ink:#432b16;--sepia:#76502a;--gold:#a9854e;--paper:#f8f0df;--cream:#fffaf0}
+  body{margin:0;background:linear-gradient(180deg,#f8eeda,#e7d4aa);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+  .page{max-width:1320px;margin:0 auto;padding:clamp(16px,3vw,34px)}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 auto 22px;padding:0 0 18px;border-bottom:4px double var(--gold)}
+  .eyebrow{text-transform:uppercase;letter-spacing:.28em;font-size:12px;color:#8a5a2b;margin:0 0 8px}
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.08;font-weight:400;margin:0;color:#4a2e16}
+  .intro{font-size:18px;font-style:italic;max-width:740px;line-height:1.5;margin:12px 0 0;color:#654729}
+  .home{display:inline-block;white-space:nowrap;text-decoration:none;color:#fbeecd;background:#6e4520;border:1px solid var(--gold);border-radius:999px;padding:11px 19px;font-size:15px;box-shadow:0 4px 12px rgba(62,39,10,.2)}
+  .home:hover{background:#8a5a2b}
+  .notice{display:flex;align-items:flex-start;gap:12px;background:rgba(255,250,240,.82);border:1px solid #d5bc87;border-left:5px solid var(--gold);border-radius:10px;padding:13px 16px;margin:0 0 14px;box-shadow:0 3px 10px rgba(62,39,10,.08)}
+  .notice-icon{font-size:22px;line-height:1.2}
+  .notice strong{display:block;font-size:16px;color:#4a2e16}
+  .notice p{font-size:14px;line-height:1.45;margin:4px 0 0;color:#725a39}
+  .spinner{width:16px;height:16px;margin:4px;border:2px solid #d8c39c;border-top-color:#76502a;border-radius:50%;animation:spin .8s linear infinite;flex:0 0 auto}
+  .spinner.hidden{display:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #map{height:min(72vh,850px);min-height:470px;border:7px solid var(--cream);outline:1px solid var(--gold);border-radius:8px;box-shadow:0 14px 34px rgba(62,39,10,.25);background:#e5d7b7;z-index:0}
+  .map-legend{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:13px 3px 0;color:#654729;font-size:14px;line-height:1.5}
+  .map-legend strong{color:#4a2e16}
+  footer{margin-top:22px;padding-top:14px;border-top:3px double var(--gold);font-size:13px;line-height:1.6;color:#765c3a;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a{color:#6e4520}
+  .leaflet-div-icon.photo-marker{background:transparent;border:0}
+  .photo-marker-ring{width:50px;height:50px;border-radius:50%;overflow:hidden;border:4px solid #fffaf0;outline:1px solid #76502a;background:#a9854e;box-shadow:0 3px 11px rgba(25,14,4,.5);display:flex;align-items:center;justify-content:center}
+  .photo-marker-ring img{display:block;width:100%;height:100%;object-fit:cover}
+  .photo-marker-fallback{font-size:21px;color:#fff5dc;line-height:1}
+  .popup-card{width:min(280px,70vw);font-family:Georgia,'Times New Roman',serif;color:#432b16}
+  .popup-photo{display:block;width:100%;max-height:165px;object-fit:cover;border:4px solid #fffaf0;outline:1px solid #a9854e;border-radius:4px;margin:0 0 10px;background:#e5d7b7}
+  .popup-card h2{font-size:18px;line-height:1.25;margin:0 0 6px;color:#4a2e16}
+  .popup-caption{font-size:14px;line-height:1.45;white-space:pre-line;margin:0 0 7px;max-height:140px;overflow:auto}
+  .popup-coords{display:block;font-size:11px;color:#8a6b42;margin:0 0 9px;letter-spacing:.04em}
+  .popup-link{display:inline-block;background:#6e4520;color:#fff3d6!important;text-decoration:none;padding:7px 12px;border-radius:999px;font-size:13px;border:1px solid #a9854e}
+  .popup-link:hover{background:#8a5a2b}
+  .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fffaf0}
+  .leaflet-control-attribution{font-family:Arial,sans-serif;font-size:10px}
+  @media(max-width:650px){
+    .page{padding:16px 12px}
+    header{align-items:flex-start;flex-direction:column}
+    .home{align-self:flex-start}
+    #map{height:67vh;min-height:390px;border-width:5px}
+    .map-legend{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <p class="eyebrow">Atlas des photographies anciennes</p>
+      <h1>Besançon, lieu par lieu</h1>
+      <p class="intro">Retrouvez sur le plan les endroits évoqués par les images. Zoomez, déplacez la carte et cliquez sur un repère rond pour découvrir sa photo et sa légende.</p>
+    </div>
+    <a class="home" href="index.html">⌂ Retour à l’accueil</a>
+  </header>
+
+  <section class="notice" aria-live="polite">
+    <span class="spinner" id="spinner" aria-hidden="true"></span>
+    <span class="notice-icon" id="noticeIcon" aria-hidden="true" style="display:none">ℹ️</span>
+    <div>
+      <strong id="statusTitle">Préparation de la carte…</strong>
+      <p id="statusDetail">Les pages page1.html, page2.html… sont recherchées à côté de carte.html.</p>
+    </div>
+  </section>
+
+  <div id="map" role="application" aria-label="Carte interactive de Besançon et de ses alentours"></div>
+  <div class="map-legend">
+    <span><strong>Repères ronds :</strong> photos avec coordonnées GPS.</span>
+    <span>Fond cartographique OpenStreetMap · zoom avec les boutons +/− ou la molette.</span>
+  </div>
+  <footer>
+    <span>Les coordonnées sont renseignées dans les légendes de photos de l’outil de création.</span>
+    <span>Carte © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</span>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  'use strict';
+  var statusTitle=document.getElementById('statusTitle');
+  var statusDetail=document.getElementById('statusDetail');
+  var spinner=document.getElementById('spinner');
+  var noticeIcon=document.getElementById('noticeIcon');
+  function setStatus(title,detail,loading){
+    statusTitle.textContent=title;
+    statusDetail.textContent=detail;
+    spinner.classList.toggle('hidden',!loading);
+    noticeIcon.style.display=loading?'none':'inline';
+  }
+  if(typeof L==='undefined'){
+    setStatus('Le fond de carte ne peut pas être chargé.','Cette carte nécessite une connexion Internet pour charger Leaflet et les tuiles OpenStreetMap.',false);
+    return;
+  }
+
+  var home=[47.2378,6.0241];
+  var map=L.map('map',{scrollWheelZoom:true}).setView(home,11);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  var markers=L.featureGroup().addTo(map);
+  var MAX_PAGES=250;
+
+  function parseGPS(raw){
+    if(!raw) return null;
+    var text=String(raw).trim();
+    var parts=text.indexOf(';')>=0?text.split(';'):text.split(',');
+    if(parts.length!==2){parts=text.split(/\s+/);}
+    if(parts.length!==2) return null;
+    var lat=Number(parts[0].trim().replace(',','.'));
+    var lon=Number(parts[1].trim().replace(',','.'));
+    if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat < -90||lat > 90||lon < -180||lon > 180) return null;
+    return [lat,lon];
+  }
+  function safeURL(raw,pageFile){
+    if(!raw) return '';
+    try{return new URL(raw,new URL(pageFile,window.location.href)).href;}
+    catch(err){return raw;}
+  }
+  function makeMarker(record){
+    var iconContent=document.createElement('span');
+    iconContent.className='photo-marker-ring';
+    if(record.imageUrl){
+      var thumbnail=document.createElement('img');
+      thumbnail.src=record.imageUrl;
+      thumbnail.alt='';
+      iconContent.appendChild(thumbnail);
+    } else {
+      iconContent.classList.add('photo-marker-fallback');
+      iconContent.textContent='📷';
+    }
+    var icon=L.divIcon({className:'photo-marker',html:iconContent,iconSize:[52,52],iconAnchor:[26,26],popupAnchor:[0,-23]});
+    var marker=L.marker(record.coords,{icon:icon,title:record.title||'Photo ancienne de Besançon'});
+    var popup=document.createElement('div');
+    popup.className='popup-card';
+    if(record.imageUrl){
+      var photo=document.createElement('img');
+      photo.className='popup-photo';
+      photo.src=record.imageUrl;
+      photo.alt=record.alt||record.title||'Photographie ancienne';
+      popup.appendChild(photo);
+    }
+    var heading=document.createElement('h2');
+    heading.textContent=record.title||'Photographie ancienne de Besançon';
+    popup.appendChild(heading);
+    if(record.legend){
+      var caption=document.createElement('p');
+      caption.className='popup-caption';
+      caption.textContent=record.legend;
+      popup.appendChild(caption);
+    }
+    var coords=document.createElement('span');
+    coords.className='popup-coords';
+    coords.textContent=record.coords[0].toFixed(5)+', '+record.coords[1].toFixed(5);
+    popup.appendChild(coords);
+    var link=document.createElement('a');
+    link.className='popup-link';
+    link.href=record.pageFile;
+    link.textContent='Ouvrir la page photo →';
+    popup.appendChild(link);
+    marker.bindPopup(popup,{maxWidth:300});
+    marker.addTo(markers);
+  }
+  function recordFromFigure(figure,pageFile){
+    if(figure.getAttribute('data-empty')==='true') return null;
+    var coords=parseGPS(figure.getAttribute('data-gps'));
+    if(!coords) return {invalid:true};
+    var img=figure.querySelector('.bloc-media img')||figure.querySelector('img');
+    var titleNode=figure.querySelector('.bloc-titrephoto');
+    var title=titleNode?(titleNode.textContent||'').trim():'';
+    var legend='';
+    var captionNode=figure.querySelector('figcaption');
+    if(captionNode){
+      var copy=captionNode.cloneNode(true);
+      var titleInCopy=copy.querySelector('.bloc-titrephoto');
+      if(titleInCopy) titleInCopy.remove();
+      legend=(copy.textContent||'').trim();
+    }
+    var rawSrc=img?(img.getAttribute('src')||''):'';
+    return {
+      coords:coords,
+      title:title,
+      legend:legend,
+      alt:img?(img.getAttribute('alt')||''):'',
+      imageUrl:safeURL(rawSrc,pageFile),
+      pageFile:pageFile
+    };
+  }
+
+  async function loadPages(){
+    var pageCount=0,markerCount=0,invalidCount=0,stoppedAtLimit=true;
+    try{
+      for(var n=1;n<=MAX_PAGES;n++){
+        var pageFile='page'+n+'.html';
+        setStatus('Recherche des pages…','Lecture de '+pageFile+' · les pages doivent se suivre sans numéro manquant.',true);
+        var response=await fetch(pageFile,{cache:'no-store'});
+        if(!response.ok){
+          stoppedAtLimit=false;
+          if(n===1){
+            setStatus('page1.html est introuvable.','Placez carte.html et vos pages page1.html, page2.html… dans le même dossier, puis ouvrez-les depuis le site ou un serveur local.',false);
+            return;
+          }
+          break;
+        }
+        var source=await response.text();
+        var doc=new DOMParser().parseFromString(source,'text/html');
+        if(!doc.querySelector('.besancon-page')){
+          stoppedAtLimit=false;
+          if(n===1){
+            setStatus('page1.html ne semble pas être une page exportée par l’outil.','Vérifiez que les pages Besançon sont bien nommées page1.html, page2.html…',false);
+            return;
+          }
+          break;
+        }
+        pageCount++;
+        var figures=Array.prototype.slice.call(doc.querySelectorAll('.besancon-page figure.bloc[data-gps]'));
+        figures.forEach(function(figure){
+          var record=recordFromFigure(figure,pageFile);
+          if(!record) return;
+          if(record.invalid){invalidCount++;return;}
+          makeMarker(record);
+          markerCount++;
+        });
+      }
+      if(markerCount===1){
+        map.setView(markers.getLayers()[0].getLatLng(),14);
+      } else if(markerCount>1){
+        map.fitBounds(markers.getBounds().pad(0.18),{maxZoom:15});
+      }
+      setTimeout(function(){map.invalidateSize();},100);
+      if(markerCount===0){
+        var detail=pageCount+' page(s) lue(s), mais aucun point GPS valide trouvé. Ajoutez des coordonnées aux photos dans outil.html puis réexportez les pages.';
+        if(invalidCount) detail+=' Coordonnées ignorées : '+invalidCount+'.';
+        if(stoppedAtLimit&&pageCount===MAX_PAGES) detail+=' Limite de '+MAX_PAGES+' pages atteinte.';
+        setStatus('Aucun repère GPS pour le moment',detail,false);
+      } else {
+        var summary=markerCount+' repère(s) affiché(s) depuis '+pageCount+' page(s). Cliquez un repère pour voir la miniature, la légende et le lien vers la page.';
+        if(invalidCount) summary+=' Coordonnées ignorées : '+invalidCount+'.';
+        if(stoppedAtLimit&&pageCount===MAX_PAGES) summary+=' La limite de scan ('+MAX_PAGES+' pages) est atteinte.';
+        setStatus('La carte est prête',summary,false);
+      }
+    }catch(err){
+      setStatus('Impossible de lire les pages du site.','Ouvrez la carte depuis une adresse http/https (site hébergé ou serveur local), et non par double-clic sur le fichier carte.html. '+(err&&err.message?err.message:''),false);
+    }
+  }
+  loadPages();
+})();
+</script>
+</body>
+</html>

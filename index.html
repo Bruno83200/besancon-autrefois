@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#342317">
+<title>Besançon autrefois — Accueil</title>
+<meta name="description" content="Entrez dans Besançon autrefois : photographies anciennes, lieux et souvenirs d'une ville au fil du Doubs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{width:100%;height:100%;margin:0}
+  body{overflow:hidden;background:#342317;color:#fff5df;font-family:'EB Garamond',Georgia,serif}
+  .hero{position:relative;width:100%;height:100vh;height:100svh;min-height:440px;overflow:hidden;background:#49331e;isolation:isolate}
+  .hero-image{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;display:block}
+  .hero::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(27,18,9,.43) 0%,rgba(27,18,9,.12) 34%,rgba(27,18,9,.18) 56%,rgba(20,13,7,.74) 100%),linear-gradient(90deg,rgba(22,14,7,.14),transparent 32%,transparent 68%,rgba(22,14,7,.14));pointer-events:none}
+  .hero-copy{position:absolute;z-index:2;top:clamp(34px,8vh,92px);left:20px;right:20px;text-align:center;text-shadow:0 3px 20px rgba(18,11,5,.72)}
+  .eyebrow{margin:0 0 13px;font-family:'Playfair Display',Georgia,serif;font-size:clamp(11px,1.5vw,15px);letter-spacing:.34em;text-transform:uppercase;color:#f2dfb8}
+  h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(40px,7.6vw,88px);line-height:1.05;font-weight:400;letter-spacing:.015em;color:#fff5df}
+  .subtitle{margin:15px auto 0;font-size:clamp(18px,2.5vw,27px);font-style:italic;line-height:1.3;color:#f6e8cf}
+  .enter{position:absolute;z-index:2;left:50%;bottom:clamp(30px,6.5vh,72px);transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:178px;padding:14px 30px;border:1px solid rgba(232,202,145,.88);border-radius:999px;background:rgba(59,37,19,.82);color:#fff1cf;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-size:20px;letter-spacing:.06em;box-shadow:0 8px 26px rgba(18,11,5,.42);backdrop-filter:blur(4px);transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
+  .enter:hover{background:rgba(104,66,32,.92);box-shadow:0 10px 30px rgba(18,11,5,.52);transform:translate(-50%,-3px)}
+  .enter:focus-visible{outline:3px solid #fff5df;outline-offset:4px}
+  .enter-arrow{font-size:23px;line-height:1}
+  @media(max-width:600px){
+    .hero{min-height:500px}
+    .hero-image{object-position:center 52%}
+    .hero-copy{top:clamp(42px,10vh,82px)}
+    .eyebrow{letter-spacing:.22em}
+    .subtitle{max-width:330px}
+    .enter{bottom:clamp(28px,7vh,56px)}
+  }
+  @media(prefers-reduced-motion:reduce){.enter{transition:none}}
+</style>
+</head>
+<body>
+<main class="hero">
+  <img class="hero-image" src="accueil.webp" alt="" aria-hidden="true">
+  <div class="hero-copy">
+    <p class="eyebrow">Photographies anciennes</p>
+    <h1>Besançon autrefois</h1>
+    <p class="subtitle">Une promenade dans la mémoire de la ville</p>
+  </div>
+  <a class="enter" href="page1.html" aria-label="Entrer et découvrir les photographies">
+    <span>Entrez</span><span class="enter-arrow" aria-hidden="true">→</span>
+  </a>
+</main>
+</body>
+</html>
