@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dernière page — Besançon autrefois</title>
+<meta name="description" content="Un grand merci aux personnes qui contribuent à enrichir les souvenirs de Besançon autrefois.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:#3a2812;font-family:'EB Garamond',Georgia,serif;background:linear-gradient(180deg,#f8eeda,#e3cb9b);}
+  .page{min-height:100vh;display:flex;flex-direction:column;padding:24px 18px 8px}
+  .site-header{text-align:center;margin:2px auto 10px;max-width:1120px}
+  .site-header a{font-family:'Playfair Display',Georgia,serif;text-transform:uppercase;letter-spacing:.35em;font-size:13px;color:#4a2e16;text-decoration:none;opacity:.85}
+  .site-header a:hover{opacity:1;text-decoration:underline}
+  main{flex:1;display:grid;place-items:center;width:100%;padding:22px 0}
+  .message-card{position:relative;overflow:hidden;width:min(920px,100%);padding:clamp(28px,6vw,64px);text-align:center;background:rgba(255,250,240,.78);border:1px solid #a9854e;border-radius:8px;box-shadow:0 16px 42px rgba(62,39,10,.18)}
+  .message-card::before,.message-card::after{content:"✦";position:absolute;color:#a9854e;font-size:24px;opacity:.72}
+  .message-card::before{top:16px;left:18px}
+  .message-card::after{right:18px;bottom:16px}
+  .eyebrow{margin:0 0 14px;color:#8a5a2b;font-family:'Playfair Display',Georgia,serif;font-size:12px;letter-spacing:.28em;text-transform:uppercase}
+  h1{margin:0 auto 25px;max-width:780px;color:#4a2e16;font-family:'Playfair Display',Georgia,serif;font-size:clamp(31px,5vw,52px);line-height:1.18}
+  .divider{width:92px;height:0;margin:0 auto 25px;border:0;border-top:3px double #a9854e}
+  .message{max-width:730px;margin:0 auto;font-size:clamp(19px,2.35vw,24px);line-height:1.62}
+  .message p{margin:0 0 18px}
+  .facebook-name{display:inline-block;margin:5px 0;padding:5px 14px;color:#6e4520;font-family:'Playfair Display',Georgia,serif;font-size:.96em;font-style:italic;border-top:1px solid #c5a56e;border-bottom:1px solid #c5a56e}
+  .thanks{margin:27px 0 0!important;color:#6e4520;font-family:'Playfair Display',Georgia,serif;font-size:1.08em;font-weight:700}
+  .page-nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;width:100%;max-width:1120px;margin:16px auto 0;padding:22px 4px 30px;border-top:3px double #a9854e}
+  .nav-btn{font-family:'Playfair Display',Georgia,serif;font-size:16px;letter-spacing:.04em;text-decoration:none;background:#6e4520;color:#fbeecd;border:1px solid #a9854e;border-radius:999px;padding:11px 22px;box-shadow:0 4px 12px rgba(62,39,10,.25)}
+  .nav-btn:hover{background:#8a5a2b}
+  .nav-btn.disabled{opacity:.35;pointer-events:none}
+  @media(max-width:700px){
+    .page{padding:20px 14px 6px}
+    main{padding:18px 0}
+    .message-card{padding:34px 22px}
+    .page-nav{justify-content:center}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="site-header"><a href="index.html">Besançon autrefois</a></div>
+  <main>
+    <article class="message-card">
+      <p class="eyebrow">Un mot de remerciement</p>
+      <h1>Vous êtes arrivés à la dernière page du site&nbsp;!</h1>
+      <hr class="divider">
+      <div class="message">
+        <p>Ce site s’étoffe grâce à vos contributions que vous déposez sur cette page Facebook&nbsp;:</p>
+        <p><span class="facebook-name">« Besancon, j'aime ma ville d'autrefois »</span></p>
+        <p>N’hésitez pas à laisser des commentaires et des précisions sous les photographies ou images que vous déposez&nbsp;: elles enrichissent les légendes du site.</p>
+        <p class="thanks">Merci à tous et toutes pour vos contributions.</p>
+      </div>
+    </article>
+  </main>
+  <nav class="page-nav" aria-label="Navigation du site">
+    <a class="nav-btn" href="page5.html">◀ Page précédente</a>
+    <a class="nav-btn" href="index.html">⌂ Accueil</a>
+    <a class="nav-btn" href="carte.html">⌖ Carte</a>
+    <span class="nav-btn disabled" aria-disabled="true">Page suivante ▶</span>
+  </nav>
+</div>
+</body>
+</html>
