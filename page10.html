@@ -3,64 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dernière page — Besançon autrefois</title>
-<meta name="description" content="Un grand merci aux personnes qui contribuent à enrichir les souvenirs de Besançon autrefois.">
+<title>Centre Ville - Battant</title>
+<meta name="description" content="Photos anciennes de Besançon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;color:#3a2812;font-family:'EB Garamond',Georgia,serif;background:linear-gradient(180deg,#f8eeda,#e3cb9b);}
-  .page{min-height:100vh;display:flex;flex-direction:column;padding:24px 18px 8px}
-  .site-header{text-align:center;margin:2px auto 10px;max-width:1120px}
-  .site-header a{font-family:'Playfair Display',Georgia,serif;text-transform:uppercase;letter-spacing:.35em;font-size:13px;color:#4a2e16;text-decoration:none;opacity:.85}
-  .site-header a:hover{opacity:1;text-decoration:underline}
-  main{flex:1;display:grid;place-items:center;width:100%;padding:22px 0}
-  .message-card{position:relative;overflow:hidden;width:min(920px,100%);padding:clamp(28px,6vw,64px);text-align:center;background:rgba(255,250,240,.78);border:1px solid #a9854e;border-radius:8px;box-shadow:0 16px 42px rgba(62,39,10,.18)}
-  .message-card::before,.message-card::after{content:"✦";position:absolute;color:#a9854e;font-size:24px;opacity:.72}
-  .message-card::before{top:16px;left:18px}
-  .message-card::after{right:18px;bottom:16px}
-  .eyebrow{margin:0 0 14px;color:#8a5a2b;font-family:'Playfair Display',Georgia,serif;font-size:12px;letter-spacing:.28em;text-transform:uppercase}
-  h1{margin:0 auto 25px;max-width:780px;color:#4a2e16;font-family:'Playfair Display',Georgia,serif;font-size:clamp(31px,5vw,52px);line-height:1.18}
-  .divider{width:92px;height:0;margin:0 auto 25px;border:0;border-top:3px double #a9854e}
-  .message{max-width:730px;margin:0 auto;font-size:clamp(19px,2.35vw,24px);line-height:1.62}
-  .message p{margin:0 0 18px}
-  .facebook-name{display:inline-block;margin:5px 0;padding:5px 14px;color:#6e4520;font-family:'Playfair Display',Georgia,serif;font-size:.96em;font-style:italic;border-top:1px solid #c5a56e;border-bottom:1px solid #c5a56e}
-  .thanks{margin:27px 0 0!important;color:#6e4520;font-family:'Playfair Display',Georgia,serif;font-size:1.08em;font-weight:700}
-  .page-nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;width:100%;max-width:1120px;margin:16px auto 0;padding:22px 4px 30px;border-top:3px double #a9854e}
-  .nav-btn{font-family:'Playfair Display',Georgia,serif;font-size:16px;letter-spacing:.04em;text-decoration:none;background:#6e4520;color:#fbeecd;border:1px solid #a9854e;border-radius:999px;padding:11px 22px;box-shadow:0 4px 12px rgba(62,39,10,.25)}
-  .nav-btn:hover{background:#8a5a2b}
-  .nav-btn.disabled{opacity:.35;pointer-events:none}
-  @media(max-width:700px){
-    .page{padding:20px 14px 6px}
-    main{padding:18px 0}
-    .message-card{padding:34px 22px}
-    .page-nav{justify-content:center}
-  }
+body{margin:0}
+.besancon-page{--titre-couleur:#4a2e16;--texte-couleur:#3a2812;--titre-police:"Playfair Display",Georgia,serif;--texte-police:"EB Garamond",Georgia,serif;--titre-taille:44px;--texte-taille:19px;--texte-align:left;min-height:100vh;color:var(--texte-couleur);font-family:var(--texte-police);padding:22px 18px 8px;box-sizing:border-box}
+.besancon-page *{box-sizing:border-box}
+.besancon-page figure{margin:0}
+.besancon-page .site-header{text-align:center;margin:2px auto 16px;max-width:1120px}
+.besancon-page .site-header a{font-family:var(--titre-police);text-transform:uppercase;letter-spacing:.35em;font-size:13px;color:var(--titre-couleur);text-decoration:none;opacity:.85}
+.besancon-page .site-header a:hover{opacity:1;text-decoration:underline}
+.besancon-page .titre-page{max-width:1120px;margin:12px auto 6px}
+.besancon-page .titre-page h1{font-family:var(--titre-police);color:var(--titre-couleur);font-size:clamp(26px,6vw,var(--titre-taille));line-height:1.15;margin:0 0 8px;font-weight:700}
+.besancon-page .titre-sous{font-size:calc(var(--texte-taille)*1.12);font-style:italic;opacity:.85;margin:0}
+.besancon-page.fond-image .titre-page,.besancon-page.fond-image .bloc-legende{background:rgba(250,243,225,.93);border-radius:10px;padding:14px 18px}
+.besancon-page.fond-image .site-header{background:rgba(250,243,225,.93);border-radius:10px;padding:10px 14px}
+.besancon-page .page-contenu{max-width:1120px;margin:0 auto}
+.besancon-page .bloc{display:flex;gap:30px;align-items:flex-start;margin:38px auto;max-width:1120px}
+.besancon-page .bloc.pos-dessous,.besancon-page .bloc.pos-pleine{flex-direction:column}
+.besancon-page .bloc-media{position:relative;overflow:hidden;background:#d8c39c;border:6px solid #fffaf0;outline:1px solid #a9854e;box-shadow:0 12px 32px rgba(62,39,10,.30);cursor:zoom-in;width:100%;min-width:0}
+.besancon-page .bloc-media img{width:100%;height:100%;object-fit:cover;display:block}
+.besancon-page .format-horizontal .bloc-media{aspect-ratio:16/9}
+.besancon-page .format-vertical .bloc-media{aspect-ratio:9/16}
+.besancon-page .format-carre .bloc-media{aspect-ratio:1/1}
+.besancon-page .format-libre .bloc-media{aspect-ratio:auto}
+.besancon-page .format-libre .bloc-media img{height:auto}
+.besancon-page .pos-dessous .bloc-media,.besancon-page .pos-pleine .bloc-media{margin:0 auto;flex:0 0 auto}
+.besancon-page .pos-dessous.format-horizontal .bloc-media,.besancon-page .pos-pleine.format-horizontal .bloc-media{max-width:960px}
+.besancon-page .pos-dessous.format-vertical .bloc-media,.besancon-page .pos-pleine.format-vertical .bloc-media{max-width:540px}
+.besancon-page .pos-dessous.format-carre .bloc-media,.besancon-page .pos-pleine.format-carre .bloc-media{max-width:960px}
+.besancon-page .pos-dessous.format-libre .bloc-media,.besancon-page .pos-pleine.format-libre .bloc-media{max-width:960px}
+.besancon-page .bloc-legende{font-family:var(--texte-police);color:var(--texte-couleur);font-size:var(--texte-taille);line-height:1.55;text-align:var(--texte-align);white-space:pre-line;min-width:0}
+.besancon-page .bloc-titrephoto{display:block;font-family:var(--titre-police);font-weight:700;color:var(--titre-couleur);font-size:calc(var(--texte-taille)*1.3);margin-bottom:7px;line-height:1.3}
+.besancon-page .pos-dessous .bloc-legende{width:100%;margin:15px auto 0;flex:0 0 auto}
+.besancon-page .pos-dessous.format-horizontal .bloc-legende,.besancon-page .pos-dessous.format-libre .bloc-legende,.besancon-page .pos-dessous.format-carre .bloc-legende{max-width:960px}
+.besancon-page .pos-dessous.format-vertical .bloc-legende{max-width:540px}
+.besancon-page .pos-pleine .bloc-legende{width:100%;margin:16px 0 0;flex:0 0 auto}
+.besancon-page .pos-gauche .bloc-media,.besancon-page .pos-droite .bloc-media{flex:1 1 62%;min-width:0}
+.besancon-page .pos-gauche.format-vertical .bloc-media,.besancon-page .pos-droite.format-vertical .bloc-media{flex:0 1 37%}
+.besancon-page .pos-gauche.format-carre .bloc-media,.besancon-page .pos-droite.format-carre .bloc-media{flex:0 1 52%}
+.besancon-page .pos-gauche .bloc-legende{order:-1}
+.besancon-page .pos-gauche .bloc-legende,.besancon-page .pos-droite .bloc-legende{flex:1 1 32%;padding-top:4px;min-width:0}
+.besancon-page .legende-vide{opacity:.55;font-style:italic}
+.besancon-page .page-nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;max-width:1120px;margin:50px auto 0;padding:24px 4px 34px;border-top:3px double #a9854e}
+.besancon-page .nav-btn{font-family:var(--titre-police);font-size:16px;letter-spacing:.04em;text-decoration:none;background:#6e4520;color:#fbeecd;border:1px solid #a9854e;border-radius:999px;padding:11px 22px;box-shadow:0 4px 12px rgba(62,39,10,.25)}
+.besancon-page .nav-btn:hover{background:#8a5a2b}
+.besancon-page .nav-btn.disabled{opacity:.35;pointer-events:none}
+.besancon-page .lightbox{position:fixed;inset:0;background:rgba(14,9,4,.95);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:9999;padding:18px}
+.besancon-page .lightbox.open{display:flex}
+.besancon-page .lb-img{max-width:95vw;max-height:79vh;object-fit:contain;border:6px solid #fffaf0;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.besancon-page .lb-caption{color:#f3e3bc;font-family:var(--texte-police);font-size:calc(var(--texte-taille)*1.05);text-align:center;max-width:900px;margin-top:14px;line-height:1.45;white-space:pre-line}
+.besancon-page .lb-counter{color:#c9a86a;font-size:13px;letter-spacing:.22em;margin-top:7px;font-family:var(--titre-police)}
+.besancon-page .lb-btn{position:absolute;background:rgba(110,69,32,.92);color:#fbeecd;border:1px solid #a9854e;width:48px;height:48px;border-radius:50%;font-size:26px;cursor:pointer;line-height:1;z-index:2}
+.besancon-page .lb-close{top:16px;right:16px}
+.besancon-page .lb-prev{left:14px;top:50%}
+.besancon-page .lb-next{right:14px;top:50%}
+@media (max-width:760px){.besancon-page .bloc.pos-gauche,.besancon-page .bloc.pos-droite{flex-direction:column}.besancon-page .pos-gauche .bloc-media,.besancon-page .pos-droite .bloc-media{order:1;flex:none;width:100%}.besancon-page .pos-gauche .bloc-legende,.besancon-page .pos-droite .bloc-legende{order:2;width:100%}.besancon-page .page-nav{justify-content:center}}
+.besancon-page.mobile-sim .bloc.pos-gauche,.besancon-page.mobile-sim .bloc.pos-droite{flex-direction:column}
+.besancon-page.mobile-sim .pos-gauche .bloc-media,.besancon-page.mobile-sim .pos-droite .bloc-media{order:1;flex:none;width:100%}
+.besancon-page.mobile-sim .pos-gauche .bloc-legende,.besancon-page.mobile-sim .pos-droite .bloc-legende{order:2;width:100%}
+.besancon-page.mobile-sim .page-nav{justify-content:center}
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="site-header"><a href="index.html">Besançon autrefois</a></div>
-  <main>
-    <article class="message-card">
-      <p class="eyebrow">Un mot de remerciement</p>
-      <h1>Vous êtes arrivés à la dernière page du site&nbsp;!</h1>
-      <hr class="divider">
-      <div class="message">
-        <p>Ce site s’étoffe grâce à vos contributions que vous déposez sur cette page Facebook&nbsp;:</p>
-        <p><span class="facebook-name">« Besancon, j'aime ma ville d'autrefois »</span></p>
-        <p>N’hésitez pas à laisser des commentaires et des précisions sous les photographies ou images que vous déposez&nbsp;: elles enrichissent les légendes du site.</p>
-        <p class="thanks">Merci à tous et toutes pour vos contributions.</p>
-      </div>
-    </article>
-  </main>
-  <nav class="page-nav" aria-label="Navigation du site">
-    <a class="nav-btn" href="page9.html">◀ Page précédente</a>
-    <a class="nav-btn" href="index.html">⌂ Accueil</a>
-    <a class="nav-btn" href="carte.html">⌖ Carte</a>
-    <span class="nav-btn disabled" aria-disabled="true">Page suivante ▶</span>
-  </nav>
-</div>
+<div class="besancon-page" data-images-folder="images/" style="--titre-couleur:#4a2e16;--texte-couleur:#3a2812;--titre-police:&quot;Playfair Display&quot;,Georgia,serif;--texte-police:&quot;EB Garamond&quot;,Georgia,serif;--titre-taille:44px;--texte-taille:19px;--texte-align:left;background:linear-gradient(180deg,#f8eeda,#e3cb9b);"><div class="site-header"><a href="index.html">Besançon autrefois</a></div><header class="titre-page" style="text-align:center"><h1>Centre Ville - Battant</h1><p class="titre-sous">Besançon autrefois </p></header><main class="page-contenu"><figure class="bloc pos-dessous format-horizontal" data-filename="024.webp" data-gps="47.239763, 47.239763"><div class="bloc-media"><img src="images/024.webp" alt="Pont battant" data-caption="Le pont Battant autrefois
+Franchissant le Doubs, le pont Battant reliait déjà le quartier Battant au cœur historique de Besançon, dans la Boucle. Passage essentiel de la vie quotidienne et des échanges, il voyait se croiser habitants, commerçants et voyageurs. Cette vue rappelle le visage ancien de ses abords, avant les transformations qui ont façonné le paysage actuel."></div><figcaption class="bloc-legende"><span class="bloc-titrephoto">Le pont Battant autrefois</span>Franchissant le Doubs, le pont Battant reliait déjà le quartier Battant au cœur historique de Besançon, dans la Boucle. Passage essentiel de la vie quotidienne et des échanges, il voyait se croiser habitants, commerçants et voyageurs. Cette vue rappelle le visage ancien de ses abords, avant les transformations qui ont façonné le paysage actuel.</figcaption></figure><figure class="bloc pos-dessous format-horizontal" data-filename="025.webp" data-gps="47.244126, 6.021667"><div class="bloc-media"><img src="images/025.webp" alt="Ancienne porte battant" data-caption="Ancienne porte Battant
+Intégrée aux anciennes fortifications de Besançon, la porte Battant contrôlait l’accès à la ville de ce côté du quartier. Elle témoigne d’une époque où les déplacements étaient canalisés par les portes de l’enceinte, avant que les transformations urbaines n’ouvrent davantage la cité sur ses faubourgs.
+"></div><figcaption class="bloc-legende"><span class="bloc-titrephoto">Ancienne porte Battant</span>Intégrée aux anciennes fortifications de Besançon, la porte Battant contrôlait l’accès à la ville de ce côté du quartier. Elle témoigne d’une époque où les déplacements étaient canalisés par les portes de l’enceinte, avant que les transformations urbaines n’ouvrent davantage la cité sur ses faubourgs.
+</figcaption></figure><figure class="bloc pos-dessous format-horizontal" data-filename="026.webp" data-gps="47.242236, 6.025674"><div class="bloc-media"><img src="images/026.webp" alt="Pont de la république" data-caption="Le pont de la République autrefois
+Le pont de la République franchit le Doubs et relie le centre historique de Besançon au quartier des Chaprais. Cette vue ancienne rappelle son rôle dans les déplacements et les échanges entre les deux rives, à une époque où les abords du fleuve présentaient un visage bien différent de celui que nous connaissons aujourd’hui."></div><figcaption class="bloc-legende"><span class="bloc-titrephoto">Le pont de la République autrefois</span>Le pont de la République franchit le Doubs et relie le centre historique de Besançon au quartier des Chaprais. Cette vue ancienne rappelle son rôle dans les déplacements et les échanges entre les deux rives, à une époque où les abords du fleuve présentaient un visage bien différent de celui que nous connaissons aujourd’hui.</figcaption></figure></main><nav class="page-nav"><a class="nav-btn" href="page9.html">◀ Page précédente</a><a class="nav-btn nav-accueil" href="index.html">⌂ Accueil</a><a class="nav-btn nav-carte" href="carte.html">⌖ Carte</a><a class="nav-btn" href="page11.html">Page suivante ▶</a></nav><div class="lightbox" aria-hidden="true"><button type="button" class="lb-btn lb-close" aria-label="Fermer">×</button><button type="button" class="lb-btn lb-prev" aria-label="Photo précédente">‹</button><img class="lb-img" alt=""><div class="lb-caption"></div><div class="lb-counter"></div><button type="button" class="lb-btn lb-next" aria-label="Photo suivante">›</button></div></div>
+<script>
+(function(){
+  var page=document.querySelector(".besancon-page"); if(!page) return;
+  var imgs=Array.prototype.slice.call(page.querySelectorAll(".bloc-media img"));
+  var lb=page.querySelector(".lightbox"); if(!lb||!imgs.length) return;
+  var lbImg=lb.querySelector(".lb-img"), cap=lb.querySelector(".lb-caption"), cnt=lb.querySelector(".lb-counter");
+  var index=0;
+  function show(i){ index=(i+imgs.length)%imgs.length; lbImg.src=imgs[index].src; lbImg.alt=imgs[index].alt||""; cap.textContent=imgs[index].getAttribute("data-caption")||""; cnt.textContent=(index+1)+" / "+imgs.length; }
+  function open(i){ show(i); lb.classList.add("open"); lb.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }
+  function close(){ lb.classList.remove("open"); lb.setAttribute("aria-hidden","true"); document.body.style.overflow=""; }
+  imgs.forEach(function(img,i){ img.addEventListener("click",function(){open(i);}); });
+  lb.querySelector(".lb-close").addEventListener("click",close);
+  lb.querySelector(".lb-prev").addEventListener("click",function(e){e.stopPropagation();show(index-1);});
+  lb.querySelector(".lb-next").addEventListener("click",function(e){e.stopPropagation();show(index+1);});
+  lb.addEventListener("click",function(e){ if(e.target===lb) close(); });
+  document.addEventListener("keydown",function(e){ if(!lb.classList.contains("open")) return; if(e.key==="Escape") close(); if(e.key==="ArrowLeft") show(index-1); if(e.key==="ArrowRight") show(index+1); });
+})();
+</script>
 </body>
 </html>
